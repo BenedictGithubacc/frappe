@@ -1,0 +1,538 @@
+{% extends "templates/web.html" %}
+
+{% block head_include %}
+{{ include_style('login.bundle.css') }}
+{% endblock %}
+
+{% block page_content %}
+<!-- {{ for_test }} -->
+<div>
+	<noscript>
+		<div class="text-center my-5">
+			<h4>{{ _("Javascript is disabled on your browser") }}</h4>
+			<p class="text-muted">
+				{{ _("You need to enable JavaScript for your app to work.") }}<br>{{ _("To enable it follow the instructions in the following link: {0}").format("<a href='https://enable-javascript.com/'>enable-javascript.com</a></p>") }}
+		</div>
+	</noscript>
+
+	<!-- LOGIN SECTION -->
+	<section class='for-login'>
+		<div class="login-split-container">
+			<!-- Left Panel - Illustration Slider -->
+			<div class="login-left-panel">
+				<div class="bizaxl-branding">
+					<img src="/assets/frappe/images/logo-light.svg" alt="Bizaxl">
+				</div>
+				<div class="login-slider">
+					<div class="slider-track">
+						<!-- Slide 1 -->
+						<div class="slide active">
+							<div class="illustration-container">
+								<img src="/assets/frappe/images/login-slide-1.png" alt="Analytics Dashboard">
+							</div>
+							<div class="marketing-text">
+								<h2>{{ _("Insights on Autopilot. Decisions on Demand.") }}</h2>
+								<p>{{ _("Bizaxl's powerful analytics, powered by Frappe Insights.") }}</p>
+							</div>
+						</div>
+						<!-- Slide 2 -->
+						<div class="slide">
+							<div class="illustration-container">
+								<img src="/assets/frappe/images/login-slide-2.png" alt="Learning Management">
+							</div>
+							<div class="marketing-text">
+								<h2>{{ _("From zero to operational under 10 minutes.") }}</h2>
+								<p>{{ _("Pick from 150+ industry templates and start in just 10 minutes.") }}</p>
+							</div>
+						</div>
+						<!-- Slide 3 -->
+						<div class="slide">
+							<div class="illustration-container">
+								<img src="/assets/frappe/images/login-slide-3.png" alt="Team Collaboration">
+							</div>
+							<div class="marketing-text">
+								<h2>{{ _("Seamless Third-Party Integration.") }}</h2>
+								<p>{{ _("Works with the tools you already use.") }}</p>
+							</div>
+						</div>
+					</div>
+					<div class="carousel-dots">
+						<span class="dot active" data-slide="0"></span>
+						<span class="dot" data-slide="1"></span>
+						<span class="dot" data-slide="2"></span>
+					</div>
+				</div>
+			</div>
+
+			<!-- Right Panel - Login Form -->
+			<div class="login-right-panel">
+				<div class="login-form-container">
+					<div class="form-header">
+						{% if logo %}
+						<div class="login-logo">
+							<img src="{{ logo }}" alt="{{ app_name or 'Logo' }}">
+						</div>
+						{% endif %}
+						<div class="header-text">
+							<h1>{{ _("Login to {0}").format(app_name or _("Bizaxl")) }}</h1>
+							<p>{{ _("Please enter your details") }}</p>
+						</div>
+					</div>
+
+					<div class="login-status" id="login-status"></div>
+
+					<form class="login-form form-signin form-login" role="form">
+						{% if not disable_user_pass_login or (ldap_settings and ldap_settings.enabled) %}
+						<!-- Email/Username Field -->
+						<div class="input-group">
+							<label for="login_email">{{ login_label or _("Email") }}</label>
+							<input type="text" id="login_email"
+								placeholder="{% if login_name_placeholder %}{{ login_name_placeholder }}{% else %}{{ _('jane@example.com') }}{% endif %}"
+								required autofocus autocomplete="username">
+						</div>
+
+						<!-- Password Field -->
+						<div class="input-group">
+							<label for="login_password">{{ _("Password") }}</label>
+							<div class="password-wrapper">
+								<input type="password" id="login_password" placeholder="•••••"
+									autocomplete="current-password" required>
+								<span toggle="#login_password" class="toggle-password">{{ _('Show') }}</span>
+							</div>
+						</div>
+
+						{% if not disable_user_pass_login %}
+						<!-- Forgot Password Link -->
+						<div class="forgot-password-link">
+							<a href="#forgot">{{ _("Forgot Password?") }}</a>
+						</div>
+						{% endif %}
+
+						<!-- Login Button -->
+						{% if not disable_user_pass_login %}
+						<button class="btn-login-primary btn-login" type="submit">
+							{{ _("Login") }}
+						</button>
+						{% endif %}
+
+						{% if ldap_settings and ldap_settings.enabled %}
+						<button class="btn-login-primary btn-ldap-login" type="button">
+							{{ _("Login with LDAP") }}
+						</button>
+						{% endif %}
+						{% endif %}
+
+						{%- if social_login or login_with_email_link -%}
+						<!-- Social Logins -->
+						<div class="social-logins">
+							{% if not disable_user_pass_login or (ldap_settings and ldap_settings.enabled) %}
+							<div class="divider">
+								<span>{{ _("or") }}</span>
+							</div>
+							{% endif %}
+
+							<div class="social-login-buttons">
+								{% for provider in provider_logins %}
+								<a href="{{ provider.auth_url }}" class="btn-social btn-{{ provider.name }}">
+									{% if provider.icon %}
+										{{ provider.icon }}
+									{% endif %}
+									{{ _("Login with {0}").format(provider.provider_name) }}
+								</a>
+								{% endfor %}
+
+								{% if login_with_frappe_cloud_url %}
+								<a href="{{ login_with_frappe_cloud_url }}" class="btn-social btn-login-with-frappe-cloud">
+									<svg width="24" height="20" viewBox="0 5 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+										<path d="M24.5011 14.1124C23.3954 12.4873 21.532 11.5477 19.594 11.6747C18.7616 10.1384 17.2211 9.12267 15.4198 9.0084C14.1651 8.93222 12.8979 9.3766 11.9165 10.24C11.2456 10.8367 10.7611 11.5223 10.463 12.2968C10.289 12.7539 9.89151 13.0459 9.46912 13.0459H6.5V15.5852H9.46912C10.9226 15.5852 12.2271 14.6584 12.7737 13.2237C12.9227 12.8301 13.1712 12.4873 13.5439 12.1571C14.0284 11.7255 14.662 11.4969 15.2583 11.535C16.1528 11.5985 16.7863 12.0175 17.1839 12.538C17.6063 13.0205 17.8423 13.7696 17.979 14.5187C18.774 14.2902 19.6437 14.0997 20.476 14.2394C21.1593 14.3536 21.7929 14.7218 22.2525 15.2678C22.327 15.3567 22.4016 15.4456 22.4637 15.5471C23.06 16.4232 23.1718 17.5024 22.7743 18.5689C22.414 19.5592 21.0847 20.4607 19.9791 20.4607H11.3326C10.1524 20.4607 9.18339 19.5592 9.03432 18.4038H6.54969C6.71119 20.9686 8.78585 23 11.3326 23H19.9915C22.1283 23 24.3769 21.451 25.1098 19.4704C25.7931 17.6167 25.5695 15.6614 24.5135 14.0997L24.5011 14.1124Z" fill="currentColor" />
+									</svg>
+									{{ _("Login with Frappe Cloud") }}
+								</a>
+								{% endif %}
+
+								{% if login_with_email_link %}
+								<a href="#login-with-email-link" class="btn-social btn-login-with-email-link">
+									{{ _("Login with Email Link") }}
+								</a>
+								{% endif %}
+							</div>
+						</div>
+						{%- endif -%}
+					</form>
+
+					{%- if not disable_signup and not disable_user_pass_login -%}
+					<div class="signup-link">
+						{{ _("Don't have an account?") }}
+						<a href="#signup">{{ _("Sign up") }}</a>
+					</div>
+					{%- endif -%}
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- EMAIL LOGIN SECTION (for social login users who want email/pass) -->
+	{%- if social_login -%}
+	<section class='for-email-login'>
+		<div class="login-split-container">
+			<div class="login-left-panel">
+				<div class="login-slider">
+					<div class="slider-track">
+						<div class="slide active">
+							<div class="illustration-container">
+								<img src="/assets/frappe/images/login-slide-1.png" alt="Analytics Dashboard">
+							</div>
+							<div class="marketing-text">
+								<h2>{{ _("Insights on Autopilot. Decisions on Demand.") }}</h2>
+								<p>{{ _("Bizaxl's powerful analytics, powered by Frappe Insights.") }}</p>
+							</div>
+						</div>
+						<div class="slide">
+							<div class="illustration-container">
+								<img src="/assets/frappe/images/login-slide-2.png" alt="Learning Management">
+							</div>
+							<div class="marketing-text">
+								<h2>{{ _("Learn. Grow. Succeed.") }}</h2>
+								<p>{{ _("Comprehensive learning management for modern organizations.") }}</p>
+							</div>
+						</div>
+						<div class="slide">
+							<div class="illustration-container">
+								<img src="/assets/frappe/images/login-slide-3.png" alt="Team Collaboration">
+							</div>
+							<div class="marketing-text">
+								<h2>{{ _("Collaborate. Innovate. Achieve.") }}</h2>
+								<p>{{ _("Empower your team with seamless collaboration tools.") }}</p>
+							</div>
+						</div>
+					</div>
+					<div class="carousel-dots">
+						<span class="dot active" data-slide="0"></span>
+						<span class="dot" data-slide="1"></span>
+						<span class="dot" data-slide="2"></span>
+					</div>
+				</div>
+			</div>
+			<div class="login-right-panel">
+				<div class="login-form-container">
+					<div class="form-header">
+						<h1>{{ _("Login with Email") }}</h1>
+						<p>{{ _("Enter your email and password") }}</p>
+					</div>
+
+					<div class="login-status" id="email-login-status"></div>
+
+					<form class="login-form form-signin form-login" role="form">
+						<div class="input-group">
+							<label for="email_login_email">{{ login_label or _("Email") }}</label>
+							<input type="text" id="email_login_email"
+								placeholder="{{ _('jane@example.com') }}"
+								required autofocus autocomplete="username">
+						</div>
+
+						<div class="input-group">
+							<label for="email_login_password">{{ _("Password") }}</label>
+							<div class="password-wrapper">
+								<input type="password" id="email_login_password" placeholder="•••••"
+									autocomplete="current-password" required>
+								<span toggle="#email_login_password" class="toggle-password">{{ _('Show') }}</span>
+							</div>
+						</div>
+
+						<div class="forgot-password-link">
+							<a href="#forgot">{{ _("Forgot Password?") }}</a>
+						</div>
+
+						<button class="btn-login-primary btn-login" type="submit">
+							{{ _("Login") }}
+						</button>
+
+						{% if ldap_settings and ldap_settings.enabled %}
+						<button class="btn-login-primary btn-ldap-login" type="button">
+							{{ _("Login with LDAP") }}
+						</button>
+						{% endif %}
+					</form>
+
+					{%- if not disable_signup and not disable_user_pass_login -%}
+					<div class="signup-link">
+						{{ _("Don't have an account?") }}
+						<a href="#signup">{{ _("Sign up") }}</a>
+					</div>
+					{%- endif -%}
+				</div>
+			</div>
+		</div>
+	</section>
+	{%- endif -%}
+
+	<!-- SIGNUP SECTION -->
+	<section class='for-signup {{ "signup-disabled" if disable_signup else "" }}'>
+		<div class="login-split-container">
+			<div class="login-left-panel">
+				<div class="login-slider">
+					<div class="slider-track">
+						<div class="slide active">
+							<div class="illustration-container">
+								<img src="/assets/frappe/images/login-slide-1.png" alt="Analytics Dashboard">
+							</div>
+							<div class="marketing-text">
+								<h2>{{ _("Insights on Autopilot. Decisions on Demand.") }}</h2>
+								<p>{{ _("Bizaxl's powerful analytics, powered by Frappe Insights.") }}</p>
+							</div>
+						</div>
+						<div class="slide">
+							<div class="illustration-container">
+								<img src="/assets/frappe/images/login-slide-2.png" alt="Learning Management">
+							</div>
+							<div class="marketing-text">
+								<h2>{{ _("Learn. Grow. Succeed.") }}</h2>
+								<p>{{ _("Comprehensive learning management for modern organizations.") }}</p>
+							</div>
+						</div>
+						<div class="slide">
+							<div class="illustration-container">
+								<img src="/assets/frappe/images/login-slide-3.png" alt="Team Collaboration">
+							</div>
+							<div class="marketing-text">
+								<h2>{{ _("Collaborate. Innovate. Achieve.") }}</h2>
+								<p>{{ _("Empower your team with seamless collaboration tools.") }}</p>
+							</div>
+						</div>
+					</div>
+					<div class="carousel-dots">
+						<span class="dot active" data-slide="0"></span>
+						<span class="dot" data-slide="1"></span>
+						<span class="dot" data-slide="2"></span>
+					</div>
+				</div>
+			</div>
+			<div class="login-right-panel">
+				<div class="login-form-container">
+					<div class="form-header">
+						<h1>{{ _('Create a {0} Account').format(app_name or _("Bizaxl")) }}</h1>
+						<p>{{ _("Sign up to get started") }}</p>
+					</div>
+
+					{%- if not disable_signup -%}
+					<div class="login-content page-card">
+						{{ signup_form_template }}
+					</div>
+					{%- else -%}
+					<div class='page-card-head mb-2'>
+						<span class='indicator gray'>{{_("Signup Disabled")}}</span>
+						<p class="text-muted text-normal sign-up-message mt-1 mb-8">{{_("Signups have been disabled for this website.")}}</p>
+						<div><a href='/' class='btn btn-primary btn-md'>{{ _("Home") }}</a></div>
+					</div>
+					{%- endif -%}
+
+					<div class="signup-link">
+						{{ _("Already have an account?") }}
+						<a href="#login">{{ _("Login") }}</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- FORGOT PASSWORD SECTION -->
+	<section class='for-forgot'>
+		<div class="login-split-container">
+			<div class="login-left-panel">
+				<div class="login-slider">
+					<div class="slider-track">
+						<div class="slide active">
+							<div class="illustration-container">
+								<img src="/assets/frappe/images/login-slide-1.png" alt="Analytics Dashboard">
+							</div>
+							<div class="marketing-text">
+								<h2>{{ _("Insights on Autopilot. Decisions on Demand.") }}</h2>
+								<p>{{ _("Bizaxl's powerful analytics, powered by Frappe Insights.") }}</p>
+							</div>
+						</div>
+						<div class="slide">
+							<div class="illustration-container">
+								<img src="/assets/frappe/images/login-slide-2.png" alt="Learning Management">
+							</div>
+							<div class="marketing-text">
+								<h2>{{ _("Learn. Grow. Succeed.") }}</h2>
+								<p>{{ _("Comprehensive learning management for modern organizations.") }}</p>
+							</div>
+						</div>
+						<div class="slide">
+							<div class="illustration-container">
+								<img src="/assets/frappe/images/login-slide-3.png" alt="Team Collaboration">
+							</div>
+							<div class="marketing-text">
+								<h2>{{ _("Collaborate. Innovate. Achieve.") }}</h2>
+								<p>{{ _("Empower your team with seamless collaboration tools.") }}</p>
+							</div>
+						</div>
+					</div>
+					<div class="carousel-dots">
+						<span class="dot active" data-slide="0"></span>
+						<span class="dot" data-slide="1"></span>
+						<span class="dot" data-slide="2"></span>
+					</div>
+				</div>
+			</div>
+			<div class="login-right-panel">
+				<div class="login-form-container">
+					<div class="form-header">
+						<h1>{{ _("Forgot Password") }}</h1>
+						<p>{{ _("Enter your email to reset your password") }}</p>
+					</div>
+
+					<div class="login-status" id="forgot-status"></div>
+
+					<form class="login-form form-signin form-forgot" role="form">
+						<div class="input-group">
+							<label for="forgot_email">{{ _("Email") }}</label>
+							<input type="email" id="forgot_email"
+								placeholder="{{ _('jane@example.com') }}"
+								required autofocus autocomplete="username">
+						</div>
+
+						<button class="btn-login-primary btn-forgot" type="submit">
+							{{ _("Reset Password") }}
+						</button>
+					</form>
+
+					<div class="signup-link">
+						<a href="#login">{{ _("Back to Login") }}</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- LOGIN WITH EMAIL LINK SECTION -->
+	<section class='for-login-with-email-link'>
+		<div class="login-split-container">
+			<div class="login-left-panel">
+				<div class="login-slider">
+					<div class="slider-track">
+						<div class="slide active">
+							<div class="illustration-container">
+								<img src="/assets/frappe/images/login-slide-1.png" alt="Analytics Dashboard">
+							</div>
+							<div class="marketing-text">
+								<h2>{{ _("Insights on Autopilot. Decisions on Demand.") }}</h2>
+								<p>{{ _("Bizaxl's powerful analytics, powered by Frappe Insights.") }}</p>
+							</div>
+						</div>
+						<div class="slide">
+							<div class="illustration-container">
+								<img src="/assets/frappe/images/login-slide-2.png" alt="Learning Management">
+							</div>
+							<div class="marketing-text">
+								<h2>{{ _("Learn. Grow. Succeed.") }}</h2>
+								<p>{{ _("Comprehensive learning management for modern organizations.") }}</p>
+							</div>
+						</div>
+						<div class="slide">
+							<div class="illustration-container">
+								<img src="/assets/frappe/images/login-slide-3.png" alt="Team Collaboration">
+							</div>
+							<div class="marketing-text">
+								<h2>{{ _("Collaborate. Innovate. Achieve.") }}</h2>
+								<p>{{ _("Empower your team with seamless collaboration tools.") }}</p>
+							</div>
+						</div>
+					</div>
+					<div class="carousel-dots">
+						<span class="dot active" data-slide="0"></span>
+						<span class="dot" data-slide="1"></span>
+						<span class="dot" data-slide="2"></span>
+					</div>
+				</div>
+			</div>
+			<div class="login-right-panel">
+				<div class="login-form-container">
+					<div class="form-header">
+						<h1>{{ _("Login with Email Link") }}</h1>
+						<p>{{ _("We'll send you a magic link to sign in") }}</p>
+					</div>
+
+					<div class="login-status" id="email-link-status"></div>
+
+					<form class="login-form form-signin form-login-with-email-link" role="form">
+						<div class="input-group">
+							<label for="login_with_email_link_email">{{ _("Email") }}</label>
+							<input type="email" id="login_with_email_link_email"
+								placeholder="{{ _('jane@example.com') }}"
+								required autofocus autocomplete="username">
+						</div>
+
+						<button class="btn-login-primary btn-login-with-email-link" type="submit">
+							{{ _("Send login link") }}
+						</button>
+					</form>
+
+					<div class="signup-link">
+						<a href="#login">{{ _("Back to Login") }}</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>{% include "templates/includes/login/login.js" %}</script>
+<script>
+// Login Slider
+(function() {
+	const sliders = document.querySelectorAll('.login-slider');
+
+	sliders.forEach(slider => {
+		const slides = slider.querySelectorAll('.slide');
+		const dots = slider.querySelectorAll('.dot');
+		let currentSlide = 0;
+		let autoSlideInterval;
+
+		function goToSlide(index) {
+			slides.forEach((slide, i) => {
+				slide.classList.toggle('active', i === index);
+			});
+			dots.forEach((dot, i) => {
+				dot.classList.toggle('active', i === index);
+			});
+			currentSlide = index;
+		}
+
+		function nextSlide() {
+			const next = (currentSlide + 1) % slides.length;
+			goToSlide(next);
+		}
+
+		function startAutoSlide() {
+			autoSlideInterval = setInterval(nextSlide, 5000);
+		}
+
+		function stopAutoSlide() {
+			clearInterval(autoSlideInterval);
+		}
+
+		// Click on dots
+		dots.forEach((dot, index) => {
+			dot.addEventListener('click', () => {
+				stopAutoSlide();
+				goToSlide(index);
+				startAutoSlide();
+			});
+		});
+
+		// Start auto-sliding
+		startAutoSlide();
+
+		// Pause on hover
+		slider.addEventListener('mouseenter', stopAutoSlide);
+		slider.addEventListener('mouseleave', startAutoSlide);
+	});
+})();
+</script>
+{% endblock %}
+
+{% block sidebar %}{% endblock %}

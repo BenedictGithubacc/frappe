@@ -1,0 +1,638 @@
+@import "./desk/variables";
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap');
+
+// Design tokens from Figma
+$bizaxl-dark-blue: #05133c;
+$bizaxl-light-gray: #f8f8f8;
+$bizaxl-primary-green: #00e599;
+$bizaxl-text-dark: #0a0a0a;
+$bizaxl-text-gray: #525252;
+$bizaxl-text-light-gray: #737373;
+$bizaxl-input-shadow: 0px 1px 2px 0px rgba(18, 55, 105, 0.08), 0px 0px 0px 1px rgba(9, 25, 72, 0.13);
+
+// Base body styles for login page
+body {
+	font-family: 'DM Sans', sans-serif;
+	margin: 0;
+	padding: 0;
+
+	.page-content-wrapper {
+		min-height: 100vh;
+		padding: 0 !important;
+	}
+
+	.web-footer {
+		display: none;
+	}
+
+	// Hide default Frappe navbar on login
+	.navbar {
+		display: none;
+	}
+}
+
+// Hide sections by default (JS toggles visibility)
+.for-forgot,
+.for-login-with-email-link,
+.for-signup,
+.for-email-login {
+	display: none;
+}
+
+// Main login container - split screen layout
+.login-split-container {
+	display: flex;
+	min-height: 100vh;
+	width: 100%;
+
+	@media (max-width: 991px) {
+		flex-direction: column-reverse;
+	}
+}
+
+// Left panel - dark blue with illustration
+.login-left-panel {
+	flex: 0 0 40%;
+	background-color: $bizaxl-dark-blue;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 56px 48px;
+	position: relative;
+	overflow: hidden;
+
+	@media (max-width: 991px) {
+		flex: 1;
+		min-height: 50vh;
+		padding: 40px 24px;
+		justify-content: flex-start;
+		padding-top: 80px;
+	}
+
+	.bizaxl-branding {
+		position: absolute;
+		top: 56px;
+		left: 50%;
+		transform: translateX(-50%);
+
+		@media (max-width: 991px) {
+			top: 40px;
+		}
+
+		img {
+			height: 32px;
+			width: auto;
+		}
+	}
+}
+
+// Slider styles
+.login-slider {
+	width: 100%;
+	max-width: 600px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	margin-top: 40px;
+
+	@media (max-width: 991px) {
+		margin-top: 60px;
+	}
+}
+
+.slider-track {
+	position: relative;
+	width: 100%;
+}
+
+.slide {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.5s ease, visibility 0.5s ease;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+
+	&.active {
+		opacity: 1;
+		visibility: visible;
+		position: relative;
+	}
+
+	.illustration-container {
+		width: 100%;
+		height: 300px;
+		min-height: 300px;
+		max-height: 300px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		margin-bottom: 40px;
+
+		@media (max-width: 991px) {
+			height: 200px;
+			min-height: 200px;
+			max-height: 200px;
+			margin-bottom: 24px;
+		}
+
+		img {
+			max-width: 100%;
+			max-height: 100%;
+			width: auto;
+			height: auto;
+			object-fit: contain;
+		}
+	}
+
+	.marketing-text {
+		text-align: center;
+		width: 100%;
+		max-width: 600px;
+		padding: 0 20px;
+		min-height: 120px;
+
+		@media (max-width: 991px) {
+			min-height: 100px;
+		}
+
+		h2 {
+			font-family: 'DM Sans', sans-serif;
+			font-weight: 700;
+			font-size: 32px;
+			line-height: 1.25;
+			letter-spacing: -0.64px;
+			color: #fff;
+			margin: 0 0 8px 0;
+
+			@media (max-width: 991px) {
+				font-size: 24px;
+			}
+		}
+
+		p {
+			font-family: 'DM Sans', sans-serif;
+			font-weight: 400;
+			font-size: 16px;
+			line-height: 1.6;
+			color: rgba(255, 255, 255, 0.5);
+			margin: 0;
+
+			@media (max-width: 991px) {
+				font-size: 14px;
+			}
+		}
+	}
+}
+
+.carousel-dots {
+	display: flex;
+	gap: 16px;
+	margin-top: 40px;
+
+	.dot {
+		width: 10px;
+		height: 10px;
+		border-radius: 50%;
+		background-color: rgba(255, 255, 255, 0.3);
+		cursor: pointer;
+		transition: background-color 0.3s ease;
+
+		&:hover {
+			background-color: rgba(255, 255, 255, 0.5);
+		}
+
+		&.active {
+			background-color: #fff;
+		}
+	}
+}
+
+// Right panel - light gray with form
+.login-right-panel {
+	flex: 1;
+	background-color: $bizaxl-light-gray;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 80px 40px;
+	min-height: 100vh;
+
+	@media (max-width: 991px) {
+		flex: 1;
+		padding: 40px 24px;
+		min-height: 50vh;
+	}
+}
+
+// Form container
+.login-form-container {
+	width: 100%;
+	max-width: 400px;
+
+	.form-header {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		margin-bottom: 24px;
+
+		.login-logo {
+			flex-shrink: 0;
+
+			img {
+				width: 48px;
+				height: 48px;
+				object-fit: contain;
+				display: block;
+				border-radius: 12px;
+			}
+		}
+
+		.header-text {
+			h1 {
+				font-family: 'DM Sans', sans-serif;
+				font-weight: 700;
+				font-size: 24px;
+				line-height: 1.25;
+				letter-spacing: -0.48px;
+				color: $bizaxl-text-dark;
+				margin: 0 0 4px 0;
+			}
+
+			p {
+				font-family: 'DM Sans', sans-serif;
+				font-weight: 400;
+				font-size: 16px;
+				line-height: 1.6;
+				color: $bizaxl-text-gray;
+				margin: 0;
+			}
+		}
+	}
+
+	// Form styles
+	.login-form {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	}
+
+	// Input group styles
+	.input-group {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+
+		label {
+			font-family: 'DM Sans', sans-serif;
+			font-weight: 500;
+			font-size: 14px;
+			line-height: 1.55;
+			color: $bizaxl-text-light-gray;
+		}
+
+		input {
+			height: 48px;
+			padding: 6px 12px;
+			background-color: #fff;
+			border: none;
+			border-radius: 12px;
+			box-shadow: $bizaxl-input-shadow;
+			font-family: 'DM Sans', sans-serif;
+			font-weight: 400;
+			font-size: 16px;
+			line-height: 1.6;
+			color: $bizaxl-text-dark;
+			transition: box-shadow 0.2s ease;
+
+			&::placeholder {
+				color: $bizaxl-text-light-gray;
+			}
+
+			&:focus {
+				outline: none;
+				box-shadow: $bizaxl-input-shadow, 0 0 0 2px rgba(0, 229, 153, 0.3);
+			}
+		}
+
+		// Password field with toggle
+		.password-wrapper {
+			position: relative;
+
+			input {
+				width: 100%;
+				padding-right: 60px;
+			}
+
+			.toggle-password {
+				position: absolute;
+				right: 12px;
+				top: 50%;
+				transform: translateY(-50%);
+				cursor: pointer;
+				font-family: 'DM Sans', sans-serif;
+				font-size: 14px;
+				color: $bizaxl-text-light-gray;
+				user-select: none;
+
+				&:hover {
+					color: $bizaxl-text-gray;
+				}
+			}
+		}
+	}
+
+	// Forgot password link
+	.forgot-password-link {
+		text-align: right;
+		margin-top: -8px;
+
+		a {
+			font-family: 'DM Sans', sans-serif;
+			font-size: 14px;
+			color: $bizaxl-text-light-gray;
+			text-decoration: none;
+
+			&:hover {
+				color: $bizaxl-primary-green;
+			}
+		}
+	}
+
+	// Primary button
+	.btn-login-primary {
+		height: 48px;
+		background-color: $bizaxl-primary-green;
+		border: none;
+		border-radius: 14px;
+		font-family: 'DM Sans', sans-serif;
+		font-weight: 700;
+		font-size: 16px;
+		line-height: 1.55;
+		color: $bizaxl-text-dark;
+		cursor: pointer;
+		transition: background-color 0.2s ease, transform 0.1s ease;
+		margin-top: 8px;
+
+		&:hover {
+			background-color: darken($bizaxl-primary-green, 5%);
+		}
+
+		&:active {
+			transform: scale(0.98);
+		}
+
+		&:disabled {
+			opacity: 0.6;
+			cursor: not-allowed;
+		}
+	}
+
+	// Social login section
+	.social-logins {
+		margin-top: 24px;
+
+		.divider {
+			display: flex;
+			align-items: center;
+			gap: 16px;
+			margin-bottom: 16px;
+
+			&::before,
+			&::after {
+				content: '';
+				flex: 1;
+				height: 1px;
+				background-color: #dfe1e7;
+			}
+
+			span {
+				font-family: 'DM Sans', sans-serif;
+				font-size: 14px;
+				color: $bizaxl-text-light-gray;
+			}
+		}
+
+		.social-login-buttons {
+			display: flex;
+			flex-direction: column;
+			gap: 12px;
+
+			.btn-social {
+				height: 48px;
+				background-color: #fff;
+				border: none;
+				border-radius: 12px;
+				box-shadow: $bizaxl-input-shadow;
+				font-family: 'DM Sans', sans-serif;
+				font-weight: 500;
+				font-size: 14px;
+				color: $bizaxl-text-dark;
+				cursor: pointer;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				gap: 8px;
+				text-decoration: none;
+				transition: background-color 0.2s ease;
+
+				&:hover {
+					background-color: #f6f8fa;
+				}
+
+				img, svg {
+					width: 20px;
+					height: 20px;
+				}
+			}
+		}
+	}
+
+	// Sign up link
+	.signup-link {
+		text-align: center;
+		margin-top: 24px;
+		font-family: 'DM Sans', sans-serif;
+		font-size: 14px;
+		color: $bizaxl-text-light-gray;
+
+		a {
+			color: $bizaxl-primary-green;
+			text-decoration: none;
+			font-weight: 500;
+
+			&:hover {
+				text-decoration: underline;
+			}
+		}
+	}
+}
+
+// Animation for invalid login
+.invalid-login {
+	animation: wiggle 0.5s linear;
+}
+
+@keyframes wiggle {
+	8%, 41% { transform: translateX(-10px); }
+	25%, 58% { transform: translateX(10px); }
+	75% { transform: translateX(-5px); }
+	92% { transform: translateX(5px); }
+	0%, 100% { transform: translateX(0); }
+}
+
+// Status messages
+.login-status {
+	padding: 12px 16px;
+	border-radius: 8px;
+	margin-bottom: 16px;
+	font-family: 'DM Sans', sans-serif;
+	font-size: 14px;
+	display: none;
+
+	&.error {
+		background-color: #fee2e2;
+		color: #dc2626;
+		display: block;
+	}
+
+	&.success {
+		background-color: #d1fae5;
+		color: #059669;
+		display: block;
+	}
+}
+
+// ========================================
+// LEGACY STYLES - for signup, forgot, email-link sections
+// These sections keep similar styling but adapted to new design
+// ========================================
+
+.for-signup,
+.for-forgot,
+.for-email-login,
+.for-login-with-email-link {
+	.login-right-panel {
+		min-height: 100vh;
+	}
+
+	.page-card {
+		background: transparent;
+		border: none;
+		box-shadow: none;
+		max-width: 400px;
+		margin: 0 auto;
+		padding: 0;
+
+		form {
+			max-width: 100%;
+		}
+	}
+
+	.page-card-head {
+		text-align: left;
+		padding: 0 0 24px 0;
+
+		img {
+			display: none;
+		}
+
+		h4 {
+			font-family: 'DM Sans', sans-serif;
+			font-weight: 700;
+			font-size: 24px;
+			line-height: 1.25;
+			letter-spacing: -0.48px;
+			color: $bizaxl-text-dark;
+			margin: 0;
+		}
+	}
+
+	.page-card-body {
+		input[type="text"],
+		input[type="email"],
+		input[type="password"] {
+			height: 48px;
+			padding: 6px 12px;
+			background-color: #fff;
+			border: none;
+			border-radius: 12px;
+			box-shadow: $bizaxl-input-shadow;
+			font-family: 'DM Sans', sans-serif;
+			font-weight: 400;
+			font-size: 16px;
+			color: $bizaxl-text-dark;
+			margin-bottom: 16px;
+
+			&::placeholder {
+				color: $bizaxl-text-light-gray;
+			}
+
+			&:focus {
+				outline: none;
+				box-shadow: $bizaxl-input-shadow, 0 0 0 2px rgba(0, 229, 153, 0.3);
+			}
+		}
+
+		.email-field,
+		.password-field {
+			position: relative;
+
+			input {
+				padding-left: 12px;
+			}
+
+			.field-icon {
+				display: none;
+			}
+		}
+	}
+
+	.page-card-actions {
+		margin-top: 16px;
+
+		.btn {
+			height: 48px;
+			background-color: $bizaxl-primary-green;
+			border: none;
+			border-radius: 14px;
+			font-family: 'DM Sans', sans-serif;
+			font-weight: 700;
+			font-size: 16px;
+			color: $bizaxl-text-dark;
+
+			&:hover {
+				background-color: darken($bizaxl-primary-green, 5%);
+			}
+		}
+	}
+
+	.sign-up-message {
+		margin-top: 24px;
+		text-align: center;
+		font-family: 'DM Sans', sans-serif;
+		font-size: 14px;
+		color: $bizaxl-text-light-gray;
+
+		a {
+			color: $bizaxl-primary-green;
+			text-decoration: none;
+			font-weight: 500;
+
+			&:hover {
+				text-decoration: underline;
+			}
+		}
+	}
+}
+
+// Hide old page-card-head styling
+.page-card-head {
+	display: none;
+}

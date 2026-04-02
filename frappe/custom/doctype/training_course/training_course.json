@@ -1,0 +1,531 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:course_name",
+ "creation": "2026-01-30 20:38:46.234388",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "main_tab",
+  "module_name",
+  "classroom_code",
+  "column_break_knwp",
+  "year",
+  "month",
+  "section_break_zixc",
+  "lms_df",
+  "section_break_reoq",
+  "created_by",
+  "column_break_afxs",
+  "link_doej",
+  "company",
+  "section_break_znnn",
+  "module_chapters",
+  "details_tab",
+  "section_break_1",
+  "course_name",
+  "course_description",
+  "column_break_1",
+  "section",
+  "room",
+  "class_days_section",
+  "sunday",
+  "column_break_zoaf",
+  "monday",
+  "column_break_mcve",
+  "tuesday",
+  "column_break_qpfr",
+  "wednesday",
+  "column_break_tpvb",
+  "thursday",
+  "column_break_scqw",
+  "friday",
+  "column_break_tspv",
+  "saturday",
+  "section_break_2",
+  "start_date",
+  "end_date",
+  "exam_start_date",
+  "exam_end_date",
+  "column_break_2",
+  "class_days",
+  "start_time",
+  "duration",
+  "class_to",
+  "total_no_of_class",
+  "column_break_fwbe",
+  "teacher_email",
+  "teaching_mode",
+  "section_break_4",
+  "student_emails",
+  "section_break_5",
+  "sync_status",
+  "sync_error",
+  "column_break_3",
+  "google_classroom_id",
+  "google_classroom_link",
+  "google_meet_link",
+  "enrollment_code",
+  "calendar_event_id",
+  "section_break_ygwy",
+  "course_sessions",
+  "attendance_tab",
+  "attendance_details",
+  "assessment_tab",
+  "table_fciz",
+  "batch_tab",
+  "table_monf",
+  "notes_tab",
+  "lms_notes",
+  "notes",
+  "feedback_tab",
+  "feed_back_1",
+  "feed_back_2"
+ ],
+ "fields": [
+  {
+   "fieldname": "main_tab",
+   "fieldtype": "Tab Break",
+   "label": "Main"
+  },
+  {
+   "fieldname": "module_name",
+   "fieldtype": "Data",
+   "label": "Module Name"
+  },
+  {
+   "fieldname": "classroom_code",
+   "fieldtype": "Data",
+   "label": "Classroom code"
+  },
+  {
+   "fieldname": "column_break_knwp",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "2026",
+   "fieldname": "year",
+   "fieldtype": "Select",
+   "label": "Year",
+   "options": "2000\n2001\n2002\n2003\n2004\n2005\n2006\n2007\n2008\n2009\n2010\n2011\n2012\n2013\n2014\n2015\n2016\n2017\n2018\n2019\n2020\n2021\n2022\n2023\n2024\n2025\n2026\n2027\n2028\n2029\n2030\n2031\n2032\n2033\n2034\n2035\n2036\n2037\n2038\n2039\n2040\n2041\n2042\n2043\n2044\n2045\n2046\n2047\n2048\n2049\n2050\n2051\n2052\n2053\n2054\n2055\n2056\n2057\n2058\n2059\n2060\n2061\n2062\n2063\n2064\n2065\n2066\n2067\n2068\n2069\n2070\n2071\n2072\n2073\n2074\n2075\n2076\n2077\n2078\n2079\n2080\n2081\n2082\n2083\n2084\n2085\n2086\n2087\n2088\n2089\n2090\n2091\n2092\n2093\n2094\n2095\n2096\n2097\n2098\n2099\n2100",
+   "sort_options": 1
+  },
+  {
+   "fieldname": "month",
+   "fieldtype": "Select",
+   "label": "Month",
+   "options": "January\nFebruary\nMarch\nApril\nMay\nJune\nJuly\nAugust\nSeptember\nOctober\nNovember\nDecember"
+  },
+  {
+   "fieldname": "section_break_zixc",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "lms_df",
+   "fieldtype": "Table",
+   "label": "Choose Course",
+   "options": "LMS Program Course"
+  },
+  {
+   "bold": 1,
+   "fieldname": "section_break_reoq",
+   "fieldtype": "Section Break",
+   "label": "Modules"
+  },
+  {
+   "fieldname": "created_by",
+   "fieldtype": "Select",
+   "label": "Created By",
+   "options": "\nFaculty\nCompany"
+  },
+  {
+   "fieldname": "column_break_afxs",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.created_by==\"Faculty\"",
+   "fieldname": "link_doej",
+   "fieldtype": "Link",
+   "label": "Faculty",
+   "options": "LMS Program"
+  },
+  {
+   "depends_on": "eval:doc.created_by==\"Company\"",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Branch"
+  },
+  {
+   "fieldname": "section_break_znnn",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "module_chapters",
+   "fieldtype": "Table",
+   "label": "Module Chapters",
+   "options": "Modules Chapters"
+  },
+  {
+   "fieldname": "details_tab",
+   "fieldtype": "Tab Break",
+   "label": "Details"
+  },
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Course Details"
+  },
+  {
+   "fieldname": "course_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Course Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "course_description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Morning",
+   "fieldname": "section",
+   "fieldtype": "Select",
+   "label": "Section",
+   "options": "\nMorning\nEvening\nAfternoon\nNight"
+  },
+  {
+   "default": "Lab-1",
+   "fieldname": "room",
+   "fieldtype": "Data",
+   "label": "Room"
+  },
+  {
+   "bold": 1,
+   "fieldname": "class_days_section",
+   "fieldtype": "Section Break",
+   "label": "Class Days"
+  },
+  {
+   "bold": 1,
+   "default": "0",
+   "fieldname": "sunday",
+   "fieldtype": "Check",
+   "label": "Sunday"
+  },
+  {
+   "fieldname": "column_break_zoaf",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "default": "0",
+   "fieldname": "monday",
+   "fieldtype": "Check",
+   "label": "Monday"
+  },
+  {
+   "fieldname": "column_break_mcve",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "default": "0",
+   "fieldname": "tuesday",
+   "fieldtype": "Check",
+   "label": "Tuesday"
+  },
+  {
+   "fieldname": "column_break_qpfr",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "default": "0",
+   "fieldname": "wednesday",
+   "fieldtype": "Check",
+   "label": "Wednesday"
+  },
+  {
+   "fieldname": "column_break_tpvb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "default": "0",
+   "fieldname": "thursday",
+   "fieldtype": "Check",
+   "label": "Thursday"
+  },
+  {
+   "fieldname": "column_break_scqw",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "default": "0",
+   "fieldname": "friday",
+   "fieldtype": "Check",
+   "label": "Friday"
+  },
+  {
+   "fieldname": "column_break_tspv",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "default": "0",
+   "fieldname": "saturday",
+   "fieldtype": "Check",
+   "label": "Saturday"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Module, Class timing, Lecturer and Classroom Details"
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Start Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "end_date",
+   "fieldtype": "Date",
+   "label": "End Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "exam_start_date",
+   "fieldtype": "Datetime",
+   "label": "Exam Start Date"
+  },
+  {
+   "fieldname": "exam_end_date",
+   "fieldtype": "Datetime",
+   "label": "Exam End Date"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "class_days",
+   "fieldtype": "Data",
+   "label": "Class Days"
+  },
+  {
+   "fieldname": "start_time",
+   "fieldtype": "Time",
+   "in_list_view": 1,
+   "label": "Class From",
+   "reqd": 1
+  },
+  {
+   "default": "60",
+   "fieldname": "duration",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Duration (Minutes)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "class_to",
+   "fieldtype": "Time",
+   "label": "Class To"
+  },
+  {
+   "fieldname": "total_no_of_class",
+   "fieldtype": "Data",
+   "label": "Total no of class"
+  },
+  {
+   "fieldname": "column_break_fwbe",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "teacher_email",
+   "fieldtype": "Link",
+   "label": "Lecturer",
+   "options": "User",
+   "reqd": 1
+  },
+  {
+   "fieldname": "teaching_mode",
+   "fieldtype": "Select",
+   "label": "Teaching Mode ",
+   "options": "\nFace to Face\nBlended\nE-learning"
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Students"
+  },
+  {
+   "fieldname": "student_emails",
+   "fieldtype": "Table",
+   "label": "Students",
+   "options": "Training Course Student"
+  },
+  {
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break",
+   "label": "Google Integration"
+  },
+  {
+   "default": "Pending",
+   "fieldname": "sync_status",
+   "fieldtype": "Select",
+   "label": "Sync Status",
+   "options": "Pending\nSynced\nFailed"
+  },
+  {
+   "fieldname": "sync_error",
+   "fieldtype": "Text",
+   "label": "Sync Error"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "google_classroom_id",
+   "fieldtype": "Data",
+   "label": "Google Classroom ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "google_classroom_link",
+   "fieldtype": "Data",
+   "label": "Google Classroom Link",
+   "options": "URL",
+   "read_only": 1
+  },
+  {
+   "fieldname": "google_meet_link",
+   "fieldtype": "Data",
+   "label": "Google Meet Link",
+   "options": "URL",
+   "read_only": 1
+  },
+  {
+   "fieldname": "enrollment_code",
+   "fieldtype": "Data",
+   "label": "Enrollment Code"
+  },
+  {
+   "fieldname": "calendar_event_id",
+   "fieldtype": "Data",
+   "label": "Calendar Event Id"
+  },
+  {
+   "fieldname": "section_break_ygwy",
+   "fieldtype": "Section Break",
+   "label": "Training Session"
+  },
+  {
+   "fieldname": "course_sessions",
+   "fieldtype": "Table",
+   "label": "Sessions",
+   "options": "Training Course session"
+  },
+  {
+   "fieldname": "attendance_tab",
+   "fieldtype": "Tab Break",
+   "label": "Attendance"
+  },
+  {
+   "fieldname": "attendance_details",
+   "fieldtype": "Table",
+   "label": "Attendance Details",
+   "options": "Training Course Attendance Details"
+  },
+  {
+   "fieldname": "assessment_tab",
+   "fieldtype": "Tab Break",
+   "label": "Assessment"
+  },
+  {
+   "fieldname": "table_fciz",
+   "fieldtype": "Table",
+   "options": "LMS Assessment"
+  },
+  {
+   "fieldname": "batch_tab",
+   "fieldtype": "Tab Break",
+   "label": "Batch"
+  },
+  {
+   "fieldname": "table_monf",
+   "fieldtype": "Table",
+   "options": "Batch Enrollment"
+  },
+  {
+   "fieldname": "notes_tab",
+   "fieldtype": "Tab Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Text Editor",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "feedback_tab",
+   "fieldtype": "Tab Break",
+   "label": "Feedback"
+  },
+  {
+   "fieldname": "feed_back_1",
+   "fieldtype": "Text Editor",
+   "label": "Feed Back 1"
+  },
+  {
+   "fieldname": "feed_back_2",
+   "fieldtype": "Text Editor",
+   "label": "Feed Back 2"
+  },
+  {
+   "fieldname": "lms_notes",
+   "fieldtype": "Table",
+   "label": "LMS Notes",
+   "options": "Classroom Files"
+  }
+ ],
+ "grid_page_length": 50,
+ "links": [],
+ "modified": "2026-03-26 11:14:13.119603",
+ "modified_by": "Administrator",
+ "module": "Custom",
+ "name": "Training Course",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
